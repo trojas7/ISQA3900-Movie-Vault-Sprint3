@@ -1,0 +1,65 @@
+
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+<h1>Your Shopping Cart</h1>
+
+{% if cart|length > 0 %}
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Movie</th>
+                <th>Rental Date</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in cart %}
+                <tr>
+                    <td>
+                        <a href="{{ item.movie.get_absolute_url }}">
+                            {{ item.movie.title }}
+                        </a>
+                    </td>
+
+                    <td>{{ item.rental_date }}</td>
+
+                    <td>
+                        <form action="{% url 'cart_remove' item.item_key %}"
+                              method="post">
+                            {% csrf_token %}
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Remove
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>
+        <strong>Total Movies:</strong> {{ cart|length }}
+    </p>
+
+    <a href="{% url 'order_create' %}"
+       class="btn btn-success">
+        Proceed to Checkout
+    </a>
+
+    <br><br>
+
+{% else %}
+    <p>Your shopping cart is empty.</p>
+{% endif %}
+
+<a href="{% url 'movie_list' %}"
+   class="btn btn-secondary">
+    Continue Browsing Movies
+</a>
+
+{% endblock %}

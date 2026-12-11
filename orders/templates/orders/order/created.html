@@ -1,0 +1,54 @@
+
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+<h1>Rental Confirmed!</h1>
+
+<div class="alert alert-success">
+    Your movie rental order has been confirmed successfully.
+</div>
+
+<p>
+    <strong>Confirmation Number:</strong>
+    {{ order.confirmation_number }}
+</p>
+
+<p>
+    <strong>Customer:</strong>
+    {{ order.customer.username }}
+</p>
+
+<p>
+    <strong>Order Date:</strong>
+    {{ order.created_at }}
+</p>
+
+<h4>Movies in Your Rental</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Movie</th>
+            <th>Format</th>
+            <th>Rental Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for booking in order.bookings.all %}
+            <tr>
+                <td>{{ booking.movie_copy.movie.title }}</td>
+                <td>{{ booking.movie_copy.format }}</td>
+                <td>{{ booking.rental_date }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'movie_list' %}"
+   class="btn btn-primary">
+    Continue Browsing Movies
+</a>
+
+{% endblock %}

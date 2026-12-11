@@ -1,0 +1,37 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+
+    <h1>Movie Vault Home</h1>
+
+    <p>Movie Vault currently has the following movies and inventory:</p>
+
+    <ul>
+        <li>
+            <strong>Movies:</strong>
+            {{ num_movies }}
+        </li>
+
+        <li>
+            <strong>Movie Copies:</strong>
+            {{ num_copies }}
+        </li>
+
+        <li>
+            <strong>Copies Available:</strong>
+            {{ num_copies_available }}
+        </li>
+
+        <li>
+            <strong>Directors:</strong>
+            {{ num_directors }}
+        </li>
+    </ul>
+
+    <p>
+        You have visited this page
+        {{ num_visits }}
+        time{{ num_visits|pluralize }}.
+    </p>
+
+{% endblock %}

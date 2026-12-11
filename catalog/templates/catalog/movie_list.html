@@ -1,0 +1,113 @@
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+    <h1>Movie List</h1>
+
+
+    <h4>Browse by Genre</h4>
+
+    <p>
+        <a href="{% url 'movie_list' %}" class="btn btn-outline-primary btn-sm">
+            All Movies
+        </a>
+
+        {% for genre in genres %}
+            <a href="{% url 'genre_movies' genre.pk %}"
+               class="btn btn-outline-primary btn-sm">
+                {{ genre.name }}
+            </a>
+        {% endfor %}
+    </p>
+
+    {% if selected_genre %}
+        <h5>Showing {{ selected_genre.name }} Movies</h5>
+    {% endif %}
+
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-warning alert-dismissible fade show"
+                 role="alert">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    {% if movie_list %}
+
+        <table class="table table-bordered">
+
+            {% for movie in movie_list %}
+
+                <tr class="table-secondary">
+
+                    <td>
+
+                        <a href="{{ movie.get_absolute_url }}">
+                            {{ movie.title }}
+                        </a>
+
+                        ({{ movie.director }})
+
+                        {% if movie.release_year %}
+                            - {{ movie.release_year }}
+                        {% endif %}
+
+                    </td>
+
+
+                    {% if user.is_superuser %}
+
+                        <td>
+
+                            <a href="{% url 'movie_delete' pk=movie.pk %}"
+                               onclick="return confirm('Are you sure you want to delete this movie?')"
+                               class="btn btn-danger">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+
+                        <td>
+
+                            <a href="{% url 'movie_update' pk=movie.pk %}"
+                               class="btn btn-primary">
+
+                                Edit Movie
+
+                            </a>
+
+                        </td>
+
+                    {% endif %}
+
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>There are no movies in Movie Vault.</p>
+
+    {% endif %}
+
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+<h1>My Rental History</h1>
+
+{% if orders %}
+
+    {% for order in orders %}
+
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Order Confirmation:
+                    {{ order.confirmation_number }}
+                </h5>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    {{ order.created_at|date:"M d, Y" }}
+                </p>
+
+                <h6>Movies Rented:</h6>
+
+                <ul>
+                    {% for booking in order.bookings.all %}
+                        <li>
+                            {{ booking.movie_copy.movie.title }}
+                            ({{ booking.movie_copy.format }})
+                            — {{ booking.rental_date }}
+                        </li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>You have not rented any movies yet.</p>
+
+{% endif %}
+
+<a href="{% url 'movie_list' %}"
+   class="btn btn-primary">
+    Browse Movies
+</a>
+
+{% endblock %}

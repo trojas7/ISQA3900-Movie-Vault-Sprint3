@@ -1,0 +1,56 @@
+
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+<h1>Confirm Your Movie Rentals</h1>
+
+<p>
+    Please review your selected movies and rental dates
+    before confirming your order.
+</p>
+
+<h4>Rental Order Summary</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Movie</th>
+            <th>Rental Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in cart %}
+            <tr>
+                <td>{{ item.movie.title }}</td>
+                <td>{{ item.rental_date }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p>
+    <strong>Total Movies:</strong> {{ cart|length }}
+</p>
+
+<p>
+    No payment is required to confirm your rental.
+</p>
+
+<form action="{% url 'order_create' %}" method="post">
+    {% csrf_token %}
+
+    <button type="submit" class="btn btn-success">
+        Confirm Rental
+    </button>
+</form>
+
+<br>
+
+<a href="{% url 'cart_detail' %}"
+   class="btn btn-secondary">
+    Back to Shopping Cart
+</a>
+
+{% endblock %}

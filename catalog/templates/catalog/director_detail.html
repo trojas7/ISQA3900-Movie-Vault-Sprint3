@@ -1,0 +1,65 @@
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+    <h1>
+        {{ director.first_name }} {{ director.last_name }}
+    </h1>
+
+    {% if director.director_image %}
+        <div>
+            <img alt="Director image"
+                 class="card-img-top embed-responsive-item"
+                 src="{{ director.director_image.url }}"
+                 style="max-width: 200px; height: auto;"/>
+        </div>
+
+        <br>
+    {% endif %}
+
+    {% if director.date_of_birth %}
+        <p>
+            <strong>Date of Birth:</strong>
+            {{ director.date_of_birth }}
+        </p>
+    {% endif %}
+
+    {% if director.date_of_death %}
+        <p>
+            <strong>Date of Death:</strong>
+            {{ director.date_of_death }}
+        </p>
+    {% endif %}
+
+    <h4>Movies</h4>
+
+    {% if director.movie_set.all %}
+
+        {% for movie in director.movie_set.all %}
+
+            <p>
+                <a href="{{ movie.get_absolute_url }}">
+                    {{ movie.title }}
+                </a>
+
+                {% if movie.release_year %}
+                    ({{ movie.release_year }})
+                {% endif %}
+            </p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p><strong>No Movies Available</strong></p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'director_list' %}"
+       class="btn btn-secondary">
+        Back to Director List
+    </a>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+    <h1>Available Movies</h1>
+
+    {% if moviecopy_list %}
+
+        <table class="table table-bordered">
+
+            {% for copy in moviecopy_list %}
+
+                <tr class="table-secondary">
+
+                    <td>
+                        <strong>{{ copy.movie.title }}</strong>
+                    </td>
+
+                    <td>
+                        {{ copy.format }}
+                    </td>
+
+                    <td>
+                        {{ copy.get_status_display }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+        <p>There are no available movies.</p>
+
+    {% endif %}
+
+{% endblock %}

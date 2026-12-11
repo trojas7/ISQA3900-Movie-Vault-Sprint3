@@ -1,0 +1,70 @@
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+    <h1>My Rentals</h1>
+
+    {% if moviecopy_list %}
+
+        <table class="table table-bordered">
+
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Format</th>
+                    <th>Due Back</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for copy in moviecopy_list %}
+                    <tr class="table-secondary">
+
+                        <td>
+                            {% if copy.movie %}
+                                <a href="{{ copy.movie.get_absolute_url }}">
+                                    {{ copy.movie.title }}
+                                </a>
+                            {% else %}
+                                Movie unavailable
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ copy.format }}
+                        </td>
+
+                        <td>
+                            {% if copy.due_back %}
+                                {{ copy.due_back }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if copy.is_overdue %}
+                                <span class="text-danger">Overdue</span>
+                            {% else %}
+                                {{ copy.get_status_display }}
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <p>You have no movies currently rented.</p>
+
+    {% endif %}
+
+    <a href="{% url 'movie_list' %}" class="btn btn-secondary">
+        Back to Movie List
+    </a>
+
+{% endblock %}

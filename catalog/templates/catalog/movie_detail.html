@@ -1,0 +1,129 @@
+
+{% extends "catalog/base.html" %}
+
+{% block content %}
+
+<h1>{{ movie.title }}</h1>
+
+<p>
+    <strong>Director:</strong>
+    <a href="{{ movie.director.get_absolute_url }}">
+        {{ movie.director.first_name }}
+        {{ movie.director.last_name }}
+    </a>
+</p>
+
+<p>
+    <strong>Summary:</strong>
+    {{ movie.summary }}
+</p>
+
+{% if movie.release_year %}
+<p>
+    <strong>Release Year:</strong>
+    {{ movie.release_year }}
+</p>
+{% endif %}
+
+{% if movie.runtime %}
+<p>
+    <strong>Runtime:</strong>
+    {{ movie.runtime }} minutes
+</p>
+{% endif %}
+
+<p>
+    <strong>Genre:</strong>
+    {% for genre in movie.genre.all %}
+        {{ genre }}{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+</p>
+
+{% if movie.movie_image %}
+<div>
+    <img alt="Movie image"
+         class="card-img-top embed-responsive-item"
+         src="{{ movie.movie_image.url }}"
+         style="max-width: 200px; height: auto;">
+</div>
+{% endif %}
+
+<br>
+
+<h4>Copies</h4>
+
+{% if movie.moviecopy_set.all %}
+    {% for copy in movie.moviecopy_set.all %}
+    <hr>
+    <p>
+        <strong>Status:</strong>
+        {{ copy.get_status_display }}
+    </p>
+
+    <p>
+        <strong>Format:</strong>
+        {{ copy.format }}
+    </p>
+
+    <p>
+        <strong>ID:</strong>
+        {{ copy.id }}
+    </p>
+    {% endfor %}
+{% else %}
+    <p><strong>No Copies Available</strong></p>
+{% endif %}
+
+<br>
+
+{% if user.is_authenticated %}
+<hr>
+
+<h4>Select Rental Date</h4>
+
+<form method="post" id="availability-form">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="rental_date">Rental Date:</label>
+        <input type="date"
+               id="rental_date"
+               name="rental_date"
+               class="form-control"
+               required>
+    </div>
+
+    <br>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Check Availability
+    </button>
+
+    <button type="submit"
+            class="btn btn-success"
+            formaction="{% url 'cart_add' movie.id %}">
+        Add to Cart
+    </button>
+
+    <!-- View Cart Button -->
+    <a href="{% url 'cart_detail' %}"
+       class="btn btn-info">
+        View Cart
+    </a>
+</form>
+
+{% else %}
+<p>
+    Please log in to select a rental date.
+</p>
+{% endif %}
+
+<br>
+
+<a href="{% url 'movie_list' %}"
+   class="btn btn-secondary">
+    Back to Movie List
+</a>
+
+{% endblock %}

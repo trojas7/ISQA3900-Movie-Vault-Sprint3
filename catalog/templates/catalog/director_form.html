@@ -1,0 +1,44 @@
+{% extends "catalog/base.html" %}
+{% load crispy_forms_tags %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+
+    {% if user.is_superuser %}
+
+        <h1>
+            {% if object %}
+                Edit Director
+            {% else %}
+                Add Director
+            {% endif %}
+        </h1>
+
+        <form action=""
+              method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form|crispy }}
+
+            <input type="submit"
+                   value="Submit"
+                   class="btn btn-primary"/>
+
+        </form>
+
+    {% else %}
+
+        <p>
+            You do not have permission to access this feature.
+        </p>
+
+        <a href="{% url 'index' %}"
+           class="btn btn-secondary">
+            Home
+        </a>
+
+    {% endif %}
+
+{% endblock %}
